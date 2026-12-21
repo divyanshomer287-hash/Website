@@ -139,7 +139,7 @@
       } catch (err) { /* WhatsApp below still reaches the studio */ }
       $('thanks').hidden = false;
       $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      note.textContent = 'Opening WhatsApp with your details. Tap Send there to reach the studio.';
+      note.textContent = 'Saved. Opening WhatsApp so you can send the same details to the studio…';
       send.textContent = 'Sent ✓';
       setTimeout(() => { location.href = waBtn.href; }, 1500);
     });
