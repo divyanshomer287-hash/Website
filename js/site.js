@@ -119,7 +119,6 @@
     };
     for (const e of ids) { e.addEventListener('input', build); e.addEventListener('change', build); }
     build();
-    $('f-next').value = location.href.split('#')[0] + '#thanks';
     if (location.hash === '#thanks') { $('thanks').hidden = false; }
     const want = location.hash.slice(1);
     for (const sel of ['f-type', 'f-sector']) {
@@ -127,9 +126,22 @@
       if (opt) { opt.selected = true; build(); }
     }
     if (preview) note.textContent = 'Preview: the Send enquiry button emails you once the site is live on GitHub Pages. Send on WhatsApp works here too.';
-    form.addEventListener('submit', e => {
-      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
-      if (preview) { e.preventDefault(); note.textContent = 'Preview only: nothing was sent. Once the site is live, this sends the enquiry to the studio email.'; }
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (preview) { note.textContent = 'Preview only: nothing was sent.'; return; }
+      const send = $('f-send');
+      send.disabled = true; send.textContent = 'Sending…';
+      build();
+      try {
+        // save the enquiry as a new row in the studio's Google Sheet
+        if (form.dataset.sheet) await fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+      } catch (err) { /* WhatsApp below still reaches the studio */ }
+      $('thanks').hidden = false;
+      $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      note.textContent = 'Opening WhatsApp with your details. Tap Send there to reach the studio.';
+      send.textContent = 'Sent ✓';
+      setTimeout(() => { location.href = waBtn.href; }, 1500);
     });
   }
 }
