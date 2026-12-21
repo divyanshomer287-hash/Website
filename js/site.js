@@ -126,22 +126,46 @@
       if (opt) { opt.selected = true; build(); }
     }
     if (preview) note.textContent = 'Preview: the Send enquiry button emails you once the site is live on GitHub Pages. Send on WhatsApp works here too.';
-    form.addEventListener('submit', async e => {
+    let sent = false;
+    const showThanks = () => {
+      const n = ($('f-name').value.trim().split(' ')[0]) || '';
+      let ov = $('ty');
+      if (!ov) {
+        ov = document.createElement('div');
+        ov.id = 'ty';
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.innerHTML = '<div class="ty-box"><img src="images/logo.jpg" alt=""><h2></h2>' +
+          '<p>Your enquiry has been saved with DA-Crysta Realty &amp; Decor, and WhatsApp has opened with your details. Please tap <b>Send</b> there.</p>' +
+          '<p class="ty-small">We will get back to you soon. Thank you for choosing DA-Crysta.</p>' +
+          '<div class="ty-acts"><a class="btn gold" id="ty-wa" target="_blank" rel="noopener">Open WhatsApp again</a><a class="btn line" href="index.html">Back to home</a></div></div>';
+        document.body.appendChild(ov);
+      }
+      ov.querySelector('h2').textContent = n ? 'Thank you, ' + n + '!' : 'Thank you!';
+      $('ty-wa').href = waBtn.href;
+      ov.classList.add('on');
+      $('thanks').hidden = false;
+    };
+    const submitEnquiry = e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
       if (preview) { note.textContent = 'Preview only: nothing was sent.'; return; }
-      const send = $('f-send');
-      send.disabled = true; send.textContent = 'Sending…';
       build();
-      try {
-        // save the enquiry as a new row in the studio's Google Sheet
-        if (form.dataset.sheet) await fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
-      } catch (err) { /* WhatsApp below still reaches the studio */ }
-      $('thanks').hidden = false;
-      $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      note.textContent = 'Saved. Opening WhatsApp so you can send the same details to the studio…';
-      send.textContent = 'Sent ✓';
-      setTimeout(() => { location.href = waBtn.href; }, 1500);
-    });
+      // 1. open WhatsApp right away (inside the tap, so phones allow it)
+      const w = window.open(waBtn.href, '_blank');
+      // 2. save the enquiry as a new row in the studio's Google Sheet
+      if (!sent && form.dataset.sheet) {
+        sent = true;
+        try { fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', keepalive: true, body: new FormData(form) }); } catch (err) {}
+      }
+      // 3. thank-you message on the website
+      const send = $('f-send');
+      send.disabled = true; send.textContent = 'Sent ✓';
+      note.textContent = 'Saved. Your details are with the studio.';
+      showThanks();
+      if (!w) setTimeout(() => { location.href = waBtn.href; }, 2500);
+    };
+    form.addEventListener('submit', submitEnquiry);
+    waBtn.addEventListener('click', submitEnquiry);
   }
 }

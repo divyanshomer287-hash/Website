@@ -387,3 +387,11 @@ footer .copy{grid-column:1/-1;border-top:1px solid #4a4038;padding-top:20px;font
 .dwone img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .dwone figcaption{padding-top:14px;font-size:15px;color:var(--mute);max-width:70ch}
 .dwone figcaption b{display:block;font:400 24px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+#ty{position:fixed;inset:0;z-index:200;background:rgba(20,17,13,.72);display:none;align-items:center;justify-content:center;padding:20px}
+#ty.on{display:flex}
+#ty .ty-box{background:#fbf8f3;max-width:440px;width:100%;padding:36px 28px;text-align:center;border-top:3px solid #b8955a;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#ty img{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:block}
+#ty h2{font-size:34px;margin:0 0 12px}
+#ty p{font-size:15px;line-height:1.6;margin:0 0 10px;color:#3d362e}
+#ty .ty-small{font-size:13px;color:#7a6f62}
+#ty .ty-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
