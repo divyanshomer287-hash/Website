@@ -169,3 +169,78 @@
     waBtn.addEventListener('click', submitEnquiry);
   }
 }
+
+// ---------- Phone layout helpers ----------
+(() => {
+  if (!matchMedia('(max-width:760px)').matches) return;
+  // keep only photos inside project photo rows
+  for (const pj of document.querySelectorAll('.proj')) {
+    for (const el of [...pj.children].reverse()) if (el.tagName !== 'BUTTON') { el.classList.add('projnote'); pj.after(el); }
+  }
+  // dots under swipe rows
+  for (const row of document.querySelectorAll('.glance,.sectors,.tiles,.reels,.combos,.steps,.why,.proj')) {
+    const items = [...row.children];
+    if (items.length < 2) continue;
+    const dots = document.createElement('div');
+    dots.className = 'sdots';
+    dots.setAttribute('aria-hidden', 'true');
+    items.forEach(() => dots.appendChild(document.createElement('i')));
+    row.after(dots);
+    const hint = document.createElement('span');
+    hint.className = 'swipehint';
+    hint.textContent = 'Swipe \u2192';
+    dots.after(hint);
+    const mark = () => {
+      const x = row.scrollLeft, w = items[0].offsetWidth + 12;
+      const i = Math.min(items.length - 1, Math.round(x / w));
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      if (x > 20) hint.style.display = 'none';
+    };
+    row.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+  // services: show one service at a time, with tabs
+  const svcs = [...document.querySelectorAll('.svcd')];
+  if (svcs.length > 1) {
+    const bar = document.createElement('div');
+    bar.className = 'svtabs';
+    bar.setAttribute('role', 'tablist');
+    const wrap = svcs[0].parentElement;
+    wrap.classList.add('svtabbed');
+    const show = id => {
+      svcs.forEach(s => s.classList.toggle('on', s.id === id));
+      [...bar.children].forEach(b => b.classList.toggle('on', b.dataset.id === id));
+      const b = bar.querySelector('.on'); if (b) b.scrollIntoView({ inline: 'center', block: 'nearest' });
+    };
+    svcs.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.id = s.id;
+      b.textContent = s.querySelector('h2').textContent;
+      b.addEventListener('click', () => { show(s.id); history.replaceState(null, '', '#' + s.id); });
+      bar.appendChild(b);
+    });
+    wrap.prepend(bar);
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (svcs.some(s => s.id === id)) { show(id); bar.scrollIntoView({ block: 'start' }); }
+    };
+    show(svcs[0].id);
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+  // interiors: jump buttons to each project
+  const projs = [...document.querySelectorAll('section[id] .phead h2')].map(h => h.closest('section'));
+  const hero = document.querySelector('.phero');
+  if (projs.length > 2 && hero) {
+    let nav = document.querySelector('nav.jump');
+    if (nav) nav.innerHTML = '';
+    else { nav = document.createElement('nav'); nav.className = 'jump'; hero.after(nav); }
+    nav.setAttribute('aria-label', 'Jump to project');
+    projs.forEach(s => {
+      const a = document.createElement('a');
+      a.href = '#' + s.id;
+      a.textContent = s.querySelector('h2').textContent;
+      nav.appendChild(a);
+    });
+  }
+})();
