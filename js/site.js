@@ -156,12 +156,14 @@
       // 2. save the enquiry as a new row in the studio's Google Sheet
       if (!sent && form.dataset.sheet) {
         sent = true;
-        try { fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', keepalive: true, body: new FormData(form) }); } catch (err) {}
+        saveToSheet(form.dataset.sheet, [...new FormData(form)], ok => {
+          note.textContent = ok ? 'Saved \u2713 Your details are with the studio.' : 'Saved on this phone. It will reach the studio automatically.';
+        });
       }
       // 3. thank-you message on the website
       const send = $('f-send');
       send.disabled = true; send.textContent = 'Sent ✓';
-      note.textContent = 'Saved. Your details are with the studio.';
+      note.textContent = 'Saving your details\u2026';
       showThanks();
       if (!w) setTimeout(() => { location.href = waBtn.href; }, 2500);
     };
@@ -243,4 +245,42 @@
       nav.appendChild(a);
     });
   }
+})();
+
+
+// ---------- Reliable saving to the Google Sheet ----------
+// Many people can send at the same moment. If Google is busy, the save is
+// retried with growing waits; if it still fails, it is kept on the phone and
+// sent the next time any page of the site opens.
+function saveToSheet(url, pairs, done, id) {
+  id = id || 'dac-p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  try { localStorage.setItem(id, JSON.stringify({ url, pairs })); } catch (e) {}   // keep a copy until Google confirms
+  let n = 0;
+  const attempt = () => {
+    const body = new FormData();
+    for (const [k, v] of pairs) body.append(k, v);
+    fetch(url, { method: 'POST', body })
+      .then(r => r.text())
+      .then(t => {
+        if (t.trim() !== 'ok') throw new Error('busy');
+        try { localStorage.removeItem(id); } catch (e) {}
+        done && done(true);
+      })
+      .catch(() => {
+        n++;
+        if (n < 6) setTimeout(attempt, Math.min(30000, 1500 * 2 ** n) + Math.random() * 1500);
+        else done && done(false);                      // stays saved on the phone
+      });
+  };
+  attempt();
+}
+
+// send anything left on this phone from an earlier visit
+(() => {
+  let keys = [];
+  try { keys = Object.keys(localStorage).filter(k => k.startsWith('dac-p-')); } catch (e) { return; }
+  keys.forEach((k, i) => {
+    let x; try { x = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+    if (x && x.url) setTimeout(() => saveToSheet(x.url, x.pairs, null, k), 2000 + i * 1500);
+  });
 })();
