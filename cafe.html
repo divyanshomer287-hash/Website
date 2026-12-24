@@ -51,6 +51,11 @@ dd{margin:0;font-weight:400;line-height:1.35}
 .bar a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;max-width:460px;margin:0 auto;background:#0b6b3a;color:#fff;font-weight:500;font-size:18px;text-decoration:none;border-radius:6px}
 .bar a:hover{background:#095a31}
 .bar svg{width:23px;height:23px;fill:currentColor}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.go a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--bronze);border-radius:6px;color:var(--bronze);font-weight:400;text-decoration:none}
+.go a:hover{background:var(--bronze);color:#fff}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .ideas{background:#ede6dc;margin-top:72px;padding-block:52px}
 .ideas+.offer{margin-top:0}
 .ideas .note{max-width:58ch;margin:12px 0 28px}
@@ -73,6 +78,7 @@ a:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
  <h1>Tropical café</h1>
  <p>A café dining area with one big leaf wall that customers notice first. This is a 3D view, so the owner can see the look before work begins.</p>
  <dl><div><dt>Space</dt><dd>Café dining</dd></div><div><dt>Style</dt><dd>Warm tropical</dd></div><div><dt>Shown as</dt><dd>3D design</dd></div></dl>
+ <nav class="go" aria-label="More café designs"><a href="#concepts">WPC &amp; PVC café</a><a href="#container">Container café</a><a href="#ideas">Style ideas</a></nav>
 </section>
 <section class="w view"><h2>A wall people want to photograph</h2><p>Large tropical leaves cover the main wall. Track lights point at it, so it stands out in the evening too.</p><img loading="lazy" src="images/cafe-mural.jpg" width="1150" height="640" alt="Tropical leaf wall lit by track lights"></section>
 <section class="w view"><h2>Seating in a clear line</h2><p>Marble-top tables with soft grey chairs sit along the wall, against dark wood panelling.</p><img loading="lazy" src="images/cafe-seating.jpg" width="1090" height="435" alt="Marble-top tables with grey chairs along a wood panelled wall"></section>
@@ -81,8 +87,9 @@ a:focus-visible{outline:3px solid var(--bronze);outline-offset:3px}
 <section class="w view"><h2>The counter up close</h2><p>Dark gaps between the WPC strips add depth, and warm light under each shelf shows the display clearly.</p><img loading="lazy" src="images/concept-counter-closeup.jpg" width="1200" height="800" alt="Close view of the café counter with WPC strips, marble-look top and lit shelves"></section>
 <section class="w view"><h2>Sofa seating along the wall</h2><p>A long sofa saves floor space. The marble-look panel between the WPC louvres keeps the wall bright.</p><img loading="lazy" src="images/concept-wpc-seating.jpg" width="1128" height="752" alt="Sofa seating against WPC louvres and a PVC marble panel"></section>
 <section class="w view"><h2>A quiet corner for two</h2><p>Small round tables with a marble-look top, a soft brown sofa and a warm wall light.</p><img loading="lazy" src="images/concept-table-closeup.jpg" width="900" height="600" alt="Close view of round café tables beside a brown sofa and WPC wall"></section>
+<section class="w view"><h2>A table by the sofa</h2><p>Small round tables suit two people, and the soft wall light keeps the corner calm.</p><img loading="lazy" src="images/concept-table-closeup.jpg" width="900" height="600" alt="Round marble-look tables beside the café sofa"></section>
 <section class="w view"><h2>The full layout from above</h2><p>16 seats in about 26 × 20 ft, with a clear path to the counter.</p><img loading="lazy" src="images/concept-wpc-layout.jpg" width="1350" height="900" alt="Top view of the café layout with counter, sofa and tables"></section>
-<section class="w view"><h2>Container café</h2><p>Concept design in a 20 ft container, with a WPC front, a serving counter and an open deck for tables.</p><img loading="lazy" src="images/concept-container.jpg" width="1200" height="800" alt="Green container café with WPC front, serving counter and outdoor deck"></section>
+<section class="w view" id="container"><h2>Container café</h2><p>Concept design in a 20 ft container, with a WPC front, a serving counter and an open deck for tables.</p><img loading="lazy" src="images/concept-container.jpg" width="1200" height="800" alt="Green container café with WPC front, serving counter and outdoor deck"></section>
 <section class="w view"><h2>We also design</h2><p style="margin-bottom:0">Restaurants, offices, shops and showrooms. You get a 2D layout, 3D views and working drawings for your site team.</p></section>
 <section class="ideas" id="ideas"><div class="w"><h2>Aapko kaunsa style pasand hai?</h2>
 <p class="note"><b>Ye sirf style ideas hain, DA-Crysta ke projects nahi.</b> Pasand ka style number WhatsApp par bhejiye, hum aapki jagah ke liye naya design banayenge.</p>
